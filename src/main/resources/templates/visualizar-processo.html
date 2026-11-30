@@ -184,7 +184,7 @@
                             <span class="info-titulo">Advogado Responsável</span>
                             <span class="info-valor"><svg class="icone"><use href="#i-user"/></svg> <span th:text="${processo.responsavel}">Douglas Ferreira</span></span>
                         </div>
-                        <div class="info-item"><span class="info-titulo">Data de Cadastro</span><span class="info-valor" th:text="${contratos.dataHoraGeracao != null ? #temporals.format(contratos.dataHoraGeracao, 'dd/MM/yyyy HH:mm') : '-'}">-</span></div>
+                        <div class="info-item"><span class="info-titulo">Data de Cadastro</span><span class="info-valor" th:text="${processo.dataCadastro != null ? #temporals.format(processo.dataCadastro, 'dd/MM/yyyy') : '01/01/1900'}">-</span></div>
                         <div class="info-item"><span class="info-titulo">Última Atualização</span><span class="info-valor">-</span></div>
                     </div>
                 </div>
@@ -205,13 +205,13 @@
                         <div class="info-item">
                             <span class="info-titulo">Autor(es) / Demandante(s)</span>
                             <ul class="lista-partes">
-                                <li th:text="${processo.cliente}">Maria Oliveira Santos</li>
+                                <li th:text="${processo.cliente} ?: '-' ">Maria Oliveira Santos</li>
                             </ul>
                         </div>
                         <div class="info-item">
                             <span class="info-titulo">Réu(s) / Demandado(s)</span>
                             <ul class="lista-partes">
-                                <li>-</li>
+                                <li th:text="${processo.reu} ?: '-' ">-</li>
                             </ul>
                         </div>
                     </div>
@@ -254,7 +254,7 @@
             <div class="card-processo">
                 <h3><svg class="icone"><use href="#i-bolt"/></svg> Ações Rápidas</h3>
                 <div class="acoes-rapidas">
-                    <a href="#" class="acao-botao primario"><svg class="icone"><use href="#i-file"/></svg> Gerar Relatório</a>
+                    <a th:href="@{/relatorios/novo(processoId=${processo.id})}" class="acao-botao primario"><svg class="icone"><use href="#i-file"/></svg> Gerar Relatório</a>
                     <a th:href="@{/documentos}" class="acao-botao"><svg class="icone"><use href="#i-file"/></svg> Gerar Documento</a>
                     <button type="button" class="acao-botao" onclick="window.print()"><svg class="icone"><use href="#i-print"/></svg> Imprimir</button>
                     <a href="#" class="acao-botao"><svg class="icone"><use href="#i-mail"/></svg> Enviar por E-mail</a>
