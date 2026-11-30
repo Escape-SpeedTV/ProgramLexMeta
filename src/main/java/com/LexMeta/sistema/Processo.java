@@ -2,6 +2,7 @@ package com.LexMeta.sistema;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,6 +28,7 @@ public class Processo {
     private LocalDate dataDistribuicao;
     private String valorRecebido;
     private LocalDate dataAudiencia;
+    private LocalDate dataCadastro;
     private String jurisdicao;
     private String orgaoJulgador;
     private String cpf;
@@ -114,6 +116,9 @@ public class Processo {
     public void setDataAudiencia(LocalDate dataAudiencia){
         this.dataAudiencia = dataAudiencia;
     }
+
+    public LocalDate getDataCadastro(){return dataCadastro;}
+    public void setDataCadastro(LocalDate dataCadastro){this.dataCadastro = dataCadastro;}
 
     public String getDescricao(){
         return descricao;

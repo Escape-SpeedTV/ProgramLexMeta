@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LexMeta - Gerar Relatório</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/gerar-relatorio.css}">
+</head>
+<body>
+<div class="menu-lateral">
+    <div class="menu-logo">
+        <img th:src="${configGlobal.caminhoLogo != null ? '/' + configGlobal.caminhoLogo : '/imagens/palatucci.png'}" alt="Escudo">
+        <div class="logo-titulo">LexMeta</div>
+    </div>
+
+    <ul class="menu-itens">
+        <li><a href="/dashboardTelaInicial">Dashboard</a></li>
+        <li class="ativo"><a href="/processos">Processos</a></li>
+        <li><a href="/documentos">Documentos</a></li>
+        <li><a href="/novo-processo">Novo Processo</a></li>
+        <li><a href="#">Relatórios</a></li>
+        <li><a href="/configuracoes">Configurações</a></li>
+    </ul>
+
+    <div class="meta-atual">
+        <div class="meta-titulo">Meta Atual</div>
+        <div class="meta-periodo" th:text="${nomeMesAtual} + ' / ' + ${anoAtualModal}">Outubro / 2026</div>
+        <div class="meta-numero" th:text="${quantidadeMetaAtual} + ' processos'">0 processos</div>
+        <button type="button" onclick="abrirModalMeta()">Editar Meta</button>
+    </div>
+</div>
+
+<div class="cabecalho-conteudo">
+    <div class="menu-hamburguer">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="titulo-secao">
+        <h1>Gerar Relatório</h1>
+        <p>Crie um relatório de acompanhamento do processo.</p>
+    </div>
+    <div class="usuario-dropdown">
+        <div class="usuario-icone">
+            <img th:src="${session.usuarioLogado != null and session.usuarioLogado.caminhoFoto != null ? '/' + session.usuarioLogado.caminhoFoto : '/imagens/usuarioL.webp'}" alt="Foto do usuário" style="width: 100%; height: 100%; border-radius: 50%;">
+        </div>
+        <div class="usuario-info">
+            <span class="usuario-nome" th:text="${session.usuarioLogado != null ? session.usuarioLogado.nome : 'Visitante'}">Visitante</span>
+            <span class="usuario-cargo" th:text="${session.usuarioLogado != null ? session.usuarioLogado.cargo : '-'}">-</span>
+        </div>
+        <span class="seta" id="seta-dropdown">▼</span>
+        <div class="dropdown-menu" id="dropdown-menu">
+            <a th:href="@{/perfil}"><img src="/imagens/usuarioL.webp" alt="Perfil" class="icone-dropdown-img">Meu Perfil</a>
+            <a href="#"><img src="/imagens/configuracoes.png" alt="Configurações" class="icone-dropdown-img">Configurações</a>
+            <div class="divisoria-dropdown"></div>
+            <a href="/logout" style="color: #d32f2f"><img src="/imagens/Sair.png" alt="Sair" class="icone-dropdown-img">Sair</a>
+        </div>
+    </div>
+</div>
+
+<div class="conteudo-relatorio">
+    <form th:action="@{/relatorios/salvar}" method="post">
+        <input type="hidden" name="processoId" th:value="${processo.id}">
+        <input type="hidden" name="id" th:value="${relatorio.id}">
+
+        <div class="relatorio-container">
+
+            <div class="coluna-esquerda">
+
+                <div class="card-relatorio">
+                    <div class="card-header-escuro">
+                        <h3><span class="icone">📄</span> Dados do Processo</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="processo-titulo">
+                            <h2>Processo n° <span th:text="${processo.numeroProcesso}">0001234-56</span></h2>
+                            <span class="badge-status" th:text="${processo.status}">Em andamento</span>
+                        </div>
+
+                        <ul class="lista-dados">
+                            <li><span class="icone">👤</span> <strong>Cliente:</strong> <span th:text="${processo.cliente} ?: 'Não informado'">João da Silva</span></li>
+                            <li><span class="icone">⚖️</span> <strong>Área Jurídica:</strong> <span th:text="${processo.assuntoPrincipal} ?: 'Não informada'">Direito Imobiliário</span></li>
+                            <li><span class="icone">🏛️</span> <strong>Órgão Julgador:</strong> <span th:text="${processo.orgaoJulgador} ?: 'Não informado'">3ª Vara Cível</span></li>
+                            <li><span class="icone">📍</span> <strong>Jurisdição:</strong> <span th:text="${processo.jurisdicao} ?: 'Não informada'">São Paulo/SP</span></li>
+                            <li><span class="icone">📅</span> <strong>Data da Audiência:</strong> <span th:text="${processo.dataAudiencia != null ? #temporals.format(processo.dataAudiencia, 'dd/MM/yyyy') : 'Não agendada'}">15/12/2026</span></li>
+                            <li><span class="icone">💰</span> <strong>Valor da Causa:</strong> <span th:text="${processo.valorRecebido != null ? 'R$ ' + processo.valorRecebido : 'R$ 0,00'}">R$ 120.000,00</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-relatorio">
+                    <div class="card-header-claro">
+                        <h3>Resumo do Caso</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="texto-cinza" th:text="${processo.descricao} ?: 'Sem descrição cadastrada.'">
+                            O cliente adquiriu um imóvel junto à construtora...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-relatorio">
+                    <div class="card-header-claro">
+                        <h3>Documentos Relacionados</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="lista-documentos">
+                            <li th:each="doc : ${processo.documentos}">
+                                <span class="icone">📎</span>
+                                <a th:href="@{'/' + ${doc.caminhoArquivo}}" target="_blank" th:text="${doc.nomeArquivo}">Contrato.pdf</a>
+                            </li>
+                            <li th:if="${processo.documentos == null or processo.documentos.isEmpty()}" class="texto-cinza">
+                                Nenhum documento anexado.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="coluna-direita">
+                <div class="card-relatorio">
+                    <div class="card-header-escuro">
+                        <h3><span class="icone">✏️</span> Informações do Relatório</h3>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="campo-textarea">
+                            <label>Resumo Atualizado da Situação <span class="obrigatorio">*</span></label>
+                            <textarea name="resumoAtualizado" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.resumoAtualizado}]]</textarea>
+                        </div>
+
+                        <div class="campo-textarea">
+                            <label>Providências Realizadas <span class="obrigatorio">*</span></label>
+                            <textarea name="providenciasRealizadas" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.providenciasRealizadas}]]</textarea>
+                        </div>
+
+                        <div class="campo-textarea">
+                            <label>Análise Jurídica <span class="obrigatorio">*</span></label>
+                            <textarea name="analiseJuridica" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.analiseJuridica}]]</textarea>
+                        </div>
+
+                        <div class="campo-textarea">
+                            <label>Próximos Passos <span class="obrigatorio">*</span></label>
+                            <textarea name="proximosPassos" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.proximosPassos}]]</textarea>
+                        </div>
+
+                        <div class="campo-textarea">
+                            <label>Considerações Finais</label>
+                            <textarea name="consideracoesFinais" maxlength="1000" rows="3" th:inline="text">[[${relatorio.consideracoesFinais}]]</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box-azul">
+                    <span>ℹ️</span> O relatório será gerado com as informações do processo e os dados preenchidos acima.
+                </div>
+            </div>
+
+                <div class="botoes-acao">
+                    <a th:href="@{/processos/{id}(id=${processo.id})}" class="botao-secundario">← Voltar</a>
+
+                    <div class="botoes-direita">
+                        <button type="submit" name="acao" value="pdf" class="botao-aviso">
+                            ⬇ Exportar em PDF
+                        </button>
+
+                        <button type="submit" name="acao" value="salvar" class="botao-primario">
+                            👁 Visualizar Relatório
+                        </button>
+
+                        <button type="submit" name="acao" value="gerar" class="botao-primario1">
+                            Gerar Relatório
+                        </button>
+                    </div>
+                </div>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

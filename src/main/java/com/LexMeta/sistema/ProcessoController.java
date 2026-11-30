@@ -39,6 +39,7 @@ public class ProcessoController {
     public String salvarProcesso(Processo processo, @RequestParam(value = "arquivos", required = false)MultipartFile[] arquivos){
         try{
             processo.setDataDistribuicao(java.time.LocalDate.now());
+            processo.setDataCadastro(java.time.LocalDate.now());
 
             System.out.println("========== NOVO PROCESSO ==========");
             System.out.println("Número: " + processo.getNumeroProcesso());
