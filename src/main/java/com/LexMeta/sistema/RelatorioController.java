@@ -1,6 +1,10 @@
 package com.LexMeta.sistema;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +21,9 @@ public class RelatorioController {
     @Autowired
     private ProcessoRepository processoRepository;
 
+    @Autowired
+    private PdfRelatorioService pdfRelatorioService;
+
     @GetMapping("/relatorios/novo")
     public String mostrarFormulario(@RequestParam Long processoId, Model model){
         Processo processo = processoRepository.findById(processoId).orElse(null);
@@ -25,9 +32,17 @@ public class RelatorioController {
         }
 
         List<Relatorio> relatorios = relatorioRepository.findByProcessoIdOrderByDataGeracaoDesc(processoId);
+        System.out.println("--- DEBUG RELATORIO ---");
+        System.out.println("ID do Processo recebido: " + processoId);
+        System.out.println("Quantidade de relatórios achados no banco: " + relatorios.size());
+
+
         Relatorio relatorio = relatorios.isEmpty() ? new Relatorio() : relatorios.get(0);
+        System.out.println("ID do Relatório que vai pro HTML: " + relatorio.getId());
+        System.out.println("Resumo que vai pro HTML: " + relatorio.getResumoAtualizado());
+        System.out.println("-----------------------");
         model.addAttribute("processo", processo);
-        model.addAttribute("relatorio", new Relatorio());
+        model.addAttribute("relatorio", relatorio);
         return "gerar-relatorio";
     }
 
@@ -59,5 +74,22 @@ public class RelatorioController {
         }
 
         return "redirect:/relatorios/novo?processoId=" + processoId + "&sucesso=true";
+    }
+
+    @GetMapping("/relatorios/pdf/{id}")
+    public ResponseEntity<byte[]> baixarPdfRelatorio(@PathVariable Long id) {
+        Relatorio relatorio = relatorioRepository.findById(id).orElse(null);
+        if (relatorio == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        byte[] pdf = pdfRelatorioService.gerarPdf(relatorio);
+        String nomeArquivo = "relatorio_" + relatorio.getProcesso().getNumeroProcesso().replaceAll("[^a-zA-Z0-9]", "_") + ".pdf";
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_PDF);
+        headers.setContentDispositionFormData("inline", nomeArquivo);
+
+        return new ResponseEntity<>(pdf, headers, HttpStatus.OK);
     }
 }
