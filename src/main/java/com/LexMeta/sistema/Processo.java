@@ -36,6 +36,7 @@ public class Processo {
     private String oab;
     private String reu;
     private String cnpjReu;
+    private LocalDateTime dataAtualizacao;
 
     @Column(length = 2000)
     private String descricao;
@@ -183,4 +184,7 @@ public class Processo {
 
     public Contrato getContrato() { return contrato; }
     public void setContrato(Contrato contrato) { this.contrato = contrato; }
+
+    public LocalDateTime getDataAtualizacao(){return dataAtualizacao;}
+    public void setDataAtualizacao(LocalDateTime dataAtualizacao){this.dataAtualizacao = dataAtualizacao;}
 }

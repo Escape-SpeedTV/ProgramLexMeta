@@ -185,7 +185,10 @@
                             <span class="info-valor"><svg class="icone"><use href="#i-user"/></svg> <span th:text="${processo.responsavel}">Douglas Ferreira</span></span>
                         </div>
                         <div class="info-item"><span class="info-titulo">Data de Cadastro</span><span class="info-valor" th:text="${processo.dataCadastro != null ? #temporals.format(processo.dataCadastro, 'dd/MM/yyyy') : '01/01/1900'}">-</span></div>
-                        <div class="info-item"><span class="info-titulo">Última Atualização</span><span class="info-valor">-</span></div>
+                        <div class="info-item">
+                            <span class="info-titulo">Última Atualização</span>
+                            <span class="info-valor" th:text="${processo.dataAtualizacao != null ? #temporals.format(processo.dataAtualizacao, 'dd/MM/yyyy ''às'' HH:mm') : '-'}">-</span>
+                        </div>
                     </div>
                 </div>
 
@@ -229,14 +232,26 @@
                 <div class="card-processo">
                     <h3><svg class="icone"><use href="#i-file"/></svg> Documentos Anexados</h3>
                     <ul class="lista-documentos">
-                        <li th:if="${processo.documentos == null or processo.documentos.isEmpty()}" class="vazio">
+                        <li th:if="${(processo.documentos == null or processo.documentos.isEmpty()) and processo.contrato == null}" class="vazio">
                             Nenhum documento anexado.
                         </li>
-                        <li th:each="doc : ${processo.documentos}" th:if="${processo.documentos != null}">
-                            <img src="/imagens/pdf-icon.png" alt="Documento">
-                            <span th:text="${doc.nomeArquivo}">contrato.pdf</span>
-                            <span class="tamanho-doc" th:text="${doc.tamanho}">120 KB</span>
+
+                        <li th:if="${processo.contrato != null}">
+                            <img src="/imagens/pdf-icon.png" alt="Contrato">
+                            <span th:text="${'Contrato: ' + processo.contrato.nome}">Contrato Vinculado</span>
+                            <span class="tamanho-doc">PDF</span>
+                            <a th:href="@{/contrato/pdf/{id}(id=${processo.contrato.id})}" target="_blank" style="margin-left: auto; color: #005b63; font-weight: bold;">Baixar</a>
                         </li>
+
+                        <th:block th:if="${processo.documentos != null and !processo.documentos.isEmpty()}">
+                            <li th:each="doc : ${processo.documentos}">
+                                <img src="/imagens/pdf-icon.png" alt="Documento">
+                                <span th:text="${doc.nomeArquivo}">documento.pdf</span>
+                                <span class="tamanho-doc" th:text="${doc.tamanho}">120 KB</span>
+                                <a th:href="@{'/' + ${doc.caminhoArquivo}}" target="_blank" style="margin-left: auto; color: #005b63;">Baixar</a>
+                            </li>
+                        </th:block>
+
                     </ul>
                 </div>
             </section>
