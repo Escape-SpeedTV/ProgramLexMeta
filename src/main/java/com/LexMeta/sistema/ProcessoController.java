@@ -31,7 +31,7 @@ public class ProcessoController {
     @GetMapping("/novo-processo")
     public String mostrarFormulario(Model model) {
         model.addAttribute("processo", new Processo());
-        model.addAttribute("contratos", contratoRepository.findAll());
+        model.addAttribute("contratos", contratoRepository.findContratosDisponiveis());
         return "novo-processo";
     }
 
@@ -40,6 +40,7 @@ public class ProcessoController {
         try{
             processo.setDataDistribuicao(java.time.LocalDate.now());
             processo.setDataCadastro(java.time.LocalDate.now());
+            processo.setDataAtualizacao(java.time.LocalDateTime.now());
 
             System.out.println("========== NOVO PROCESSO ==========");
             System.out.println("Número: " + processo.getNumeroProcesso());
@@ -196,6 +197,7 @@ public class ProcessoController {
         processo.setValorRecebido(processoAtualizado.getValorRecebido());
         processo.setDescricao(processoAtualizado.getDescricao());
         processo.setDataAudiencia(processoAtualizado.getDataAudiencia());
+        processo.setDataAtualizacao(java.time.LocalDateTime.now());
 
         processoRepository.save(processo);
         return "redirect:/processos";

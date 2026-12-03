@@ -69,6 +69,9 @@ public class RelatorioController {
         relatorioParaSalvar.setDataGeracao(LocalDateTime.now());
         Relatorio relatorioSalvo = relatorioRepository.save(relatorioParaSalvar);
 
+        processo.setDataAtualizacao(LocalDateTime.now());
+        processoRepository.save(processo);
+
         if ("pdf".equals(acao)) {
             return "redirect:/relatorios/pdf/" + relatorioSalvo.getId();
         }
