@@ -127,27 +127,27 @@
                     <div class="card-body">
                         <div class="campo-textarea">
                             <label>Resumo Atualizado da Situação <span class="obrigatorio">*</span></label>
-                            <textarea name="resumoAtualizado" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.resumoAtualizado}]]</textarea>
+                            <textarea name="resumoAtualizado" maxlength="1000" rows="3" required th:text="${relatorio.resumoAtualizado}"></textarea>
                         </div>
 
                         <div class="campo-textarea">
                             <label>Providências Realizadas <span class="obrigatorio">*</span></label>
-                            <textarea name="providenciasRealizadas" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.providenciasRealizadas}]]</textarea>
+                            <textarea name="providenciasRealizadas" maxlength="1000" rows="3" required th:text="${relatorio.providenciasRealizadas}"></textarea>
                         </div>
 
                         <div class="campo-textarea">
                             <label>Análise Jurídica <span class="obrigatorio">*</span></label>
-                            <textarea name="analiseJuridica" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.analiseJuridica}]]</textarea>
+                            <textarea name="analiseJuridica" maxlength="1000" rows="3" required th:text="${relatorio.analiseJuridica}"></textarea>
                         </div>
 
                         <div class="campo-textarea">
                             <label>Próximos Passos <span class="obrigatorio">*</span></label>
-                            <textarea name="proximosPassos" maxlength="1000" rows="3" required th:inline="text">[[${relatorio.proximosPassos}]]</textarea>
+                            <textarea name="proximosPassos" maxlength="1000" rows="3" required th:text="${relatorio.proximosPassos}"></textarea>
                         </div>
 
                         <div class="campo-textarea">
                             <label>Considerações Finais</label>
-                            <textarea name="consideracoesFinais" maxlength="1000" rows="3" th:inline="text">[[${relatorio.consideracoesFinais}]]</textarea>
+                            <textarea name="consideracoesFinais" maxlength="1000" rows="3" th:text="${relatorio.consideracoesFinais}"></textarea>
                         </div>
                     </div>
                 </div>
