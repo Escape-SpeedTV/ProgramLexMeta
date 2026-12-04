@@ -1,4 +1,5 @@
 package com.LexMeta.sistema;
+import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -10,22 +11,39 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 
+
 @Controller
 public class ConfiguracaoController {
 
     @Autowired
     private ConfiguracaoRepository configuracaoRepository;
 
+    private boolean temPermissao(Usuario usuarioLogado){
+        if(usuarioLogado == null) return false;
+        String cargo = usuarioLogado.getCargo();
+        return cargo.equals("T.I") || cargo.equals("ADM Geral") || cargo.equals("Administrador");
+    }
+
+
     @GetMapping("/configuracoes")
     public String mostrarConfiguracoes(Model model){
         Configuracao config = configuracaoRepository.findAll().stream().findFirst().orElse(new Configuracao());
 
+        Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
+        boolean podeEditar = temPermissao(usuarioLogado);
+
         model.addAttribute("config", config);
+        model.addAttribute("podeEditar", podeEditar);
         return "configuracoes";
     }
 
     @PostMapping("/configuracoes/salvar")
     public String salvarConfiguracoes(Configuracao configAtualizada){
+        Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
+        if (!temPermissao(usuarioLogado)) {
+            return "redirect:/dashboardTelaInicial";
+        }
+
         Optional<Configuracao> existente = configuracaoRepository.findAll().stream().findFirst();
 
         if(existente.isPresent()){
@@ -56,6 +74,11 @@ public class ConfiguracaoController {
 
     @PostMapping("/configuracoes/alterar-logo")
     public String alterarLogo(@RequestParam("logo") MultipartFile logo){
+        Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
+        if (!temPermissao(usuarioLogado)) {
+            return "redirect:/dashboardTelaInicial";
+        }
+
         try{
             if(logo.isEmpty()){
                 return "redirect:/configuracoes?erro=true";
