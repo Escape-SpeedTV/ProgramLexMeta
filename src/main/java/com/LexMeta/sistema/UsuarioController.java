@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class UsuarioController {
     public String listaColaboradores(HttpSession session, Model model){
         Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
         if(!temPermissao(usuarioLogado)){
-            return "redirect:/dashboardTelaInicial";
+            return "redirect:/configuracoes?erro=true";
         }
 
         List<Usuario> colaboradores = usuarioRepository.findAll();

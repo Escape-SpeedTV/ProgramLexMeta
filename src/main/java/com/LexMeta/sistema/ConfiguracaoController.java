@@ -26,7 +26,7 @@ public class ConfiguracaoController {
 
 
     @GetMapping("/configuracoes")
-    public String mostrarConfiguracoes(Model model){
+    public String mostrarConfiguracoes(Model model, HttpSession session){
         Configuracao config = configuracaoRepository.findAll().stream().findFirst().orElse(new Configuracao());
 
         Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
@@ -38,7 +38,7 @@ public class ConfiguracaoController {
     }
 
     @PostMapping("/configuracoes/salvar")
-    public String salvarConfiguracoes(Configuracao configAtualizada){
+    public String salvarConfiguracoes(Configuracao configAtualizada, HttpSession session){
         Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
         if (!temPermissao(usuarioLogado)) {
             return "redirect:/dashboardTelaInicial";
@@ -73,7 +73,7 @@ public class ConfiguracaoController {
     }
 
     @PostMapping("/configuracoes/alterar-logo")
-    public String alterarLogo(@RequestParam("logo") MultipartFile logo){
+    public String alterarLogo(@RequestParam("logo") MultipartFile logo, HttpSession session){
         Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
         if (!temPermissao(usuarioLogado)) {
             return "redirect:/dashboardTelaInicial";
