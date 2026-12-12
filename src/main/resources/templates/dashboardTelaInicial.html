@@ -19,7 +19,7 @@
             <li><a href="/processos">Processos</a></li>
             <li><a href="/documentos">Documentos</a></li>
             <li><a href="/novo-processo">Novo Processo</a></li>
-            <li><a href="#">Relatórios</a></li>
+<!--            <li><a href="#">Relatórios</a></li>-->
             <li><a href="/configuracoes">Configurações</a></li>
         </ul>
 
@@ -62,7 +62,7 @@
 
     <div class="conteudo">
         <div class="boas-vindas">
-            <h2>Bem Vindo, Nakano!</h2>
+            <h2>Bem Vindo, <span th:text="${session.usuarioLogado != null ? session.usuarioLogado.nome : 'Visitante'}"></span>!</h2>
             <p>Acompanhe o desempenho do escritório em tempo real.</p>
         </div>
 

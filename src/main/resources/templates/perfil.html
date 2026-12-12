@@ -18,7 +18,7 @@
         <li><a href="/processos">Processos</a></li>
         <li><a href="/documentos">Documentos</a></li>
         <li><a href="/novo-processo">Novo Processo</a></li>
-        <li><a href="#">Relatórios</a></li>
+<!--        <li><a href="#">Relatórios</a></li>-->
         <li><a href="/configuracoes">Configurações</a></li>
     </ul>
     <div class="meta-atual">
@@ -109,22 +109,11 @@
                             <div class="campo-duplo">
                                 <div class="campo">
                                     <label>Cargo <span style="color: red;">*</span></label>
-                                    <select th:field="*{cargo}">
-                                        <option value="Administrador">Administrador</option>
-                                        <option value="Advogado">Advogado</option>
-                                        <option value="Estagiário">Estagiário</option>
-                                        <option value="T.I">T.I</option>
-                                    </select>
+                                    <input type="text" th:value="${usuario.cargo}" disabled style="background-color: #f9f9f9; color: #666;">
                                 </div>
                                 <div class="campo">
                                     <label>Área de atuação</label>
-                                    <select th:field="*{areaAtuacao}">
-                                        <option value="">Selecione</option>
-                                        <option value="Direito Imobiliário">Direito Imobiliário</option>
-                                        <option value="Direito do Consumidor">Direito do Consumidor</option>
-                                        <option value="Direito Trabalhista">Direito Trabalhista</option>
-                                        <option value="Outros">Outros</option>
-                                    </select>
+                                    <input type="text" th:value="${usuario.areaAtuacao}" disabled style="background-color: #f9f9f9; color: #666;">
                                 </div>
                             </div>
 
@@ -203,10 +192,6 @@
                         </div>
                         <div class="campo">
                             <label>Tema</label>
-                            <select>
-                                <option>Claro</option>
-                                <option>Escuro</option>
-                            </select>
                         </div>
                         <div class="campo-toggle">
                             <label>Receber notificações por e-mail</label>

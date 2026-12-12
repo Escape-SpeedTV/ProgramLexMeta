@@ -41,7 +41,7 @@ public class ConfiguracaoController {
     public String salvarConfiguracoes(Configuracao configAtualizada, HttpSession session){
         Usuario usuarioLogado = (Usuario) session.getAttribute("usuarioLogado");
         if (!temPermissao(usuarioLogado)) {
-            return "redirect:/dashboardTelaInicial";
+            return "redirect:/configuracoes?erroSemPermissao=true";
         }
 
         Optional<Configuracao> existente = configuracaoRepository.findAll().stream().findFirst();

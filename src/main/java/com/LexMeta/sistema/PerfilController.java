@@ -42,8 +42,6 @@ public class PerfilController {
 
         usuario.setNome(usuarioAtualizado.getNome());
         usuario.setEmail(usuarioAtualizado.getEmail());
-        usuario.setCargo(usuarioAtualizado.getCargo());
-        usuario.setAreaAtuacao(usuarioAtualizado.getAreaAtuacao());
         usuario.setTelefone(usuarioAtualizado.getTelefone());
 
         usuarioRepository.save(usuario);

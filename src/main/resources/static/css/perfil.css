@@ -135,6 +135,7 @@
     border-color: #005b63;
 }
 
+
 .campo-duplo {
     display: grid;
     grid-template-columns: 1fr 1fr;

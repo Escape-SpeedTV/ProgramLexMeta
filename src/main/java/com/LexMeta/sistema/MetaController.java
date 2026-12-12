@@ -25,9 +25,7 @@ public class MetaController {
     }
 
     @PostMapping("/metas/salvar")
-    public String salvarMeta(@RequestParam Integer mes,
-                             @RequestParam Integer ano,
-                             @RequestParam Integer quantidade) {
+    public String salvarMeta(@RequestParam Integer mes, @RequestParam Integer ano, @RequestParam Integer quantidade) {
         Optional<Meta> metaExistente = metaRepository.findByMesAndAno(mes, ano);
 
         if (metaExistente.isPresent()) {

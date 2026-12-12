@@ -18,14 +18,14 @@
         <li><a href="/processos">Processos</a></li>
         <li><a href="/documentos">Documentos</a></li>
         <li><a href="/novo-processo">Novo Processo</a></li>
-        <li><a href="#">Relatórios</a></li>
+<!--        <li><a href="#">Relatórios</a></li>-->
         <li class="ativo"><a href="/configuracoes">Configurações</a></li>
     </ul>
     <div class="meta-atual">
         <div class="meta-titulo">Meta Atual</div>
         <div class="meta-periodo" th:text="${nomeMesAtual} + ' / ' + ${anoAtualModal}">Outubro / 2026</div>
         <div class="meta-numero" th:text="${quantidadeMetaAtual} + ' processos'">0 processos</div>
-        <button type="button" onclick="abrirModalMeta()">Editar Meta</button>
+        <button type="button" onclick="abrirModalMeta()" th:if="${podeEditar}">Editar Meta</button>
     </div>
 </div>
 
@@ -55,6 +55,7 @@
 
 <div class="conteudo">
 
+
     <div th:if="${param.sucesso}" class="alerta-sucesso">
         ✅ Configurações salvas com sucesso!
     </div>
@@ -67,7 +68,7 @@
         <div class="config-container">
 
             <div class="config-esquerda">
-                <div class="card-config">
+                <div class="card-config" th:if="${podeEditar}">
                     <h3>Logo do Escritório</h3>
                     <div class="logo-preview">
                         <img th:src="${config.caminhoLogo != null ? '/' + config.caminhoLogo : '/imagens/palatucci.png'}" alt="Logo">
@@ -81,7 +82,7 @@
 
                 <div class="card-config">
                     <h3>Ações Rápidas</h3>
-                    <a href="/configuracoes/colaboradores" class="acao-rapida">
+                    <a href="/configuracoes/colaboradores" class="acao-rapida" th:if="${podeEditar}">
                         <span>👥</span>
                         <div>
                             <span class="titulo-acao">Gerenciar Colaboradores</span>
@@ -90,7 +91,7 @@
 
                         <span class="seta">›</span>
                     </a>
-                    <a href="#" class="acao-rapida">
+                    <a href="#" class="acao-rapida" th:if="${podeEditar}">
                         <span>💾</span>
                         <div>
                             <span class="titulo-acao">Backup do Sistema</span>
