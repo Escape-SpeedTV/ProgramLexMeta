@@ -230,8 +230,38 @@ textarea:focus {
 
 .form-botoes {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
     margin-top: 20px;
+}
+
+.botoes-direita-wizard {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #0f2c40;
+    border: 1px solid #dce1e6;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.botao-secundario:hover {
+    background-color: #f4f7f9;
+    border-color: #0f2c40;
 }
 
 .botao-salvar {

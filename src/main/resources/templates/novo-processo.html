@@ -18,7 +18,7 @@
         <li><a href="/processos">Processos</a></li>
         <li><a href="/documentos">Documentos</a></li>
         <li class="ativo"><a href="/novo-processo">Novo Processo</a></li>
-        <li><a href="#">Relatórios</a></li>
+<!--        <li><a href="#">Relatórios</a></li>-->
         <li><a href="/configuracoes">Configurações</a></li>
     </ul>
 
@@ -609,9 +609,12 @@
         </div>
 
         <div class="form-botoes">
-            <button type="button" class="botao-voltar" onclick="voltarEtapa()">← Voltar</button>
-            <span id="numero-etapa" style="font-size: 13px; color: #666;">Etapa 1 de 4</span>
-            <button type="button" class="botao-salvar" onclick="proximaEtapa()">Salvar e continuar →</button>
+            <button type="button" class="botao-secundario" onclick="voltarEtapa()">← Voltar</button>
+
+            <div class="botoes-direita-wizard">
+                <span id="numero-etapa" style="font-size: 13px; color: #666;">Etapa 1 de 4</span>
+                <button type="button" class="botao-salvar" onclick="proximaEtapa()">Salvar e continuar →</button>
+            </div>
         </div>
     </form>
 

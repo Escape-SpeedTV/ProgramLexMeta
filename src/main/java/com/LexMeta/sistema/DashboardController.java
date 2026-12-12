@@ -72,8 +72,8 @@ public class  DashboardController {
             somaMetas += metaMensal[i];
 
             if(i <= (mesAtual - 1)){
-                alcancado[i] += somaConcluidos;
-                metaEvolucao[i] += somaMetas;
+                alcancado[i] = concluidosMensal[i];
+                metaEvolucao[i] = metaMensal[i];
             }else{
                 alcancado[i] = 0;
                 metaEvolucao[i] = 0;
