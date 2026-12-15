@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <style>
+        @page { size: A4; margin: 25mm; }
+        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000; text-align: justify; }
+        h1 { text-align: center; font-size: 14pt; font-weight: bold; margin-bottom: 30px; text-transform: uppercase; }
+        .paragrafo { margin-bottom: 15px; }
+        .negrito { font-weight: bold; }
+        .assinatura { margin-top: 60px; text-align: center; }
+        .linha-assinatura { border-top: 1px solid #000; width: 300px; margin: 0 auto 5px auto; }
+        .footer { position: fixed; bottom: 0; width: 100%; text-align: center; font-size: 10pt; color: #666; }
+    </style>
+</head>
+<body>
+
+<h1>PROCURAÇÃO “AD JUDICIA ET EXTRA”</h1>
+
+<div class="paragrafo">
+    <span class="negrito">OUTORGANTE:</span>
+    “{{outorganteNome}}”, “{{outorganteNacionalidade}}”, “{{outorganteProfissao}}”,
+    “{{outorganteEstadoCivil}}”, portadora do CPF nº “{{outorganteCpf}}” e do RG nº “{{outorganteRg}}”
+    “{{outorganteOrgaoEmissor}}”, residente e domiciliada na “{{outorganteEndereco}}”, CEP: “{{outorganteCep}}”.
+</div>
+
+<div class="paragrafo">
+    <span class="negrito">OUTORGADO:</span>
+    {{outorgadoNome}} {{outorgadoNacionalidade}}, advogado inscrito na OAB/{{outorgadoOab}},
+    endereço eletrônico: {{outorgadoEmail}}, telefone/WhatsApp: {{outorgadoTelefone}}.
+</div>
+
+<div class="paragrafo">
+    <span class="negrito">DOS PODERES:</span>
+    {{poderes}}
+</div>
+
+<div class="paragrafo" style="margin-top: 40px; text-align: center;">
+    “{{local}}, {{dataHora}}”
+</div>
+
+<div class="assinatura">
+    <div class="linha-assinatura"></div>
+    <p class="negrito">“{{outorganteNome}}”</p>
+    <p>CPF - {{outorganteCpf}}</p>
+</div>
+
+<div class="footer">
+    Pág. 1 de 1
+</div>
+
+</body>
+</html>

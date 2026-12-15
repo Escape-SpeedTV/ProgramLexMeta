@@ -1,0 +1,111 @@
+.conteudo {
+    padding: 30px;
+    background-color: #f4f7f9;
+    min-height: calc(100vh - 80px);
+    margin-left: 260px;
+}
+
+.card-form {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    border: 1px solid #eef1f4;
+    overflow: hidden;
+}
+
+.card-header-escuro {
+    background-color: #0f2c40;
+    padding: 15px 20px;
+    color: #fff;
+}
+
+.card-header-escuro h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f2c40;
+    margin-bottom: 8px;
+}
+
+.obrigatorio {
+    color: #d32f2f;
+}
+
+.campo input, .campo textarea {
+    padding: 12px 15px;
+    border: 1px solid #dce1e6;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #fafbfc;
+    transition: all 0.3s ease;
+}
+
+.campo input:focus, .campo textarea:focus {
+    outline: none;
+    border-color: #1a73e8;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+}
+
+.botoes-acao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.botao-secundario, .botao-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.botao-secundario {
+    background-color: #ffffff;
+    color: #0f2c40;
+    border: 1px solid #dce1e6;
+}
+
+.botao-secundario:hover {
+    background-color: #f4f7f9;
+}
+
+.botao-primario {
+    background-color: #0f2c40;
+    color: #ffffff;
+}
+
+.botao-primario:hover {
+    background-color: #1a3e5a;
+}

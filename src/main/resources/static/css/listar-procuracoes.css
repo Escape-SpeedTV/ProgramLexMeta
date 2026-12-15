@@ -1,0 +1,79 @@
+.conteudo {
+    padding: 30px;
+    background-color: #f4f7f9;
+    min-height: calc(100vh - 80px);
+}
+
+.barra-topo {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.botao-novo {
+    background-color: #0f2c40;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.botao-novo:hover {
+    background-color: #1a3e5a;
+}
+
+.tabela-procuracoes {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead {
+    background-color: #fafbfc;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    color: #666;
+    font-weight: bold;
+    font-size: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+td {
+    padding: 15px;
+    color: #1a1a1a;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+tr:hover {
+    background-color: #fafbfc;
+}
+
+.botao-acao {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #f0f7fa;
+    color: #005b63;
+    border: 1px solid #005b63;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.botao-acao:hover {
+    background-color: #005b63;
+    color: #fff;
+}
