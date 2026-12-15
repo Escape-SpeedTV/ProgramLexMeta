@@ -158,12 +158,33 @@
             <button type="submit" class="botao-salvar" th:text="${contrato.id != null ? '💾 Salvar Alterações' : '💾 Salvar Contrato'}">💾 Salvar Contrato</button>
         </div>
     </form>
+
+    <div id="modal-procuracao" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:#fff; padding:30px; border-radius:12px; max-width:400px; text-align:center; box-shadow:0 5px 20px rgba(0,0,0,0.2);">
+            <h3 style="margin-top:0; color:#0f2c40;">Contrato Salvo!</h3>
+            <p style="color:#666;">Deseja gerar uma <strong>Procuração</strong> com base nos dados deste contrato?</p>
+            <div style="display:flex; gap:15px; justify-content:center; margin-top:25px;">
+                <button onclick="fecharModalProcuracao()" style="padding:10px 20px; border:1px solid #ccc; background:#fff; border-radius:8px; cursor:pointer;">Agora não</button>
+                <a id="link-gerar-procuracao" href="#" style="padding:10px 20px; background:#0f2c40; color:#fff; border-radius:8px; text-decoration:none;">Sim, gerar procuração</a>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script th:src="@{/js/global.js}"></script>
 <script>
-    function abrirModalMeta() {
-        alert('Modal de meta - em breve!');
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const contratoId = urlParams.get('id');
+        if (contratoId && urlParams.get('sucesso')) {
+            document.getElementById('modal-procuracao').style.display = 'flex';
+            document.getElementById('link-gerar-procuracao').href = '/procuracao/nova?contratoId=' + contratoId;
+        }
+    });
+
+    function fecharModalProcuracao() {
+        document.getElementById('modal-procuracao').style.display = 'none';
+        window.history.replaceState({}, document.title, window.location.pathname);
     }
 </script>
 

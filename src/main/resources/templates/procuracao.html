@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LexMeta - Nova Procuração</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/procuracao.css}">
+</head>
+<body>
+
+<div class="menu-lateral">
+    <div class="menu-logo">
+        <img th:src="${configGlobal.caminhoLogo != null ? '/' + configGlobal.caminhoLogo : '/imagens/palatucci.png'}" alt="Escudo">
+        <div class="logo-titulo">LexMeta</div>
+    </div>
+    <ul class="menu-itens">
+        <li><a href="/dashboardTelaInicial">Dashboard</a></li>
+        <li><a href="/processos">Processos</a></li>
+        <li><a href="/documentos">Documentos</a></li>
+        <li><a href="/novo-processo">Novo Processo</a></li>
+<!--        <li><a href="/relatorios">Relatórios</a></li>-->
+        <li><a href="/configuracoes">Configurações</a></li>
+    </ul>
+    <div class="meta-atual">
+        <div class="meta-titulo">Meta Atual</div>
+        <div class="meta-periodo" th:text="${nomeMesAtual} + ' / ' + ${anoAtualModal}">Outubro / 2026</div>
+        <div class="meta-numero" th:text="${quantidadeMetaAtual} + ' processos'">0 processos</div>
+        <button type="button" onclick="abrirModalMeta()">Editar Meta</button>
+    </div>
+</div>
+
+<div class="cabecalho-conteudo">
+    <div class="menu-hamburguer"><span></span><span></span><span></span></div>
+    <div class="titulo-secao">
+        <h1>Nova Procuração</h1>
+        <p>Gere uma procuração "ad judicia et extra" para o processo.</p>
+    </div>
+    <div class="usuario-dropdown">
+        <div class="usuario-icone">
+            <img th:src="${session.usuarioLogado != null and session.usuarioLogado.caminhoFoto != null ? '/' + session.usuarioLogado.caminhoFoto : '/imagens/usuarioL.webp'}" alt="Foto do usuário" style="width: 100%; height: 100%; border-radius: 50%;">
+        </div>
+        <div class="usuario-info">
+            <span class="usuario-nome" th:text="${session.usuarioLogado != null ? session.usuarioLogado.nome : 'Visitante'}">Visitante</span>
+            <span class="usuario-cargo" th:text="${session.usuarioLogado != null ? session.usuarioLogado.cargo : '-'}">-</span>
+        </div>
+        <span class="seta" id="seta-dropdown">▼</span>
+        <div class="dropdown-menu" id="dropdown-menu">
+            <a th:href="@{/perfil}"><img src="/imagens/usuarioL.webp" alt="Perfil" class="icone-dropdown-img">Meu Perfil</a>
+            <a th:href="@{/configuracoes}"><img src="/imagens/configuracoes.png" alt="Configurações" class="icone-dropdown-img">Configurações</a>
+            <div class="divisoria-dropdown"></div>
+            <a href="/logout" style="color: #d32f2f"><img src="/imagens/Sair.png" alt="Sair" class="icone-dropdown-img">Sair</a>
+        </div>
+    </div>
+</div>
+
+<div class="conteudo">
+    <form th:action="@{/procuracao/salvar}" method="post">
+        <input type="hidden" name="contratoId" th:value="${contratoId}">
+
+        <div class="card-form">
+            <div class="card-header-escuro">
+                <h3>📋 Dados do Outorgante (Cliente)</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid-2">
+                    <div class="campo">
+                        <label>Nome Completo <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteNome" th:value="${procuracao.outorganteNome}" required placeholder="Ex: Maria Oliveira Pereira">
+                    </div>
+                    <div class="campo">
+                        <label>Nacionalidade <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteNacionalidade" th:value="${procuracao.outorganteNacionalidade}" required placeholder="Ex: brasileira">
+                    </div>
+                    <div class="campo">
+                        <label>Profissão <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteProfissao" th:value="${procuracao.outorganteProfissao}" required placeholder="Ex: Empresária">
+                    </div>
+                    <div class="campo">
+                        <label>Estado Civil <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteEstadoCivil" th:value="${procuracao.outorganteEstadoCivil}" required placeholder="Ex: solteira">
+                    </div>
+                    <div class="campo">
+                        <label>CPF <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteCpf" th:value="${procuracao.outorganteCpf}" required placeholder="Ex: 012.345.678-90">
+                    </div>
+                    <div class="campo">
+                        <label>RG <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteRg" th:value="${procuracao.outorganteRg}" required placeholder="Ex: 1.234.567">
+                    </div>
+                    <div class="campo">
+                        <label>Órgão Emissor</label>
+                        <input type="text" name="outorganteOrgaoEmissor" th:value="${procuracao.outorganteOrgaoEmissor}" placeholder="Ex: SSP/DF">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-form">
+            <div class="card-header-escuro">
+                <h3>📍 Endereço do Outorgante</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid-2">
+                    <div class="campo" style="grid-column: span 2;">
+                        <label>Endereço Completo <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteEndereco" th:value="${procuracao.outorganteEndereco}" required placeholder="Ex: Quadra 01, Conjunto A, Lote 00, Lago Sul, Brasília/DF">
+                    </div>
+                    <div class="campo">
+                        <label>CEP <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorganteCep" th:value="${procuracao.outorganteCep}" required placeholder="Ex: 12.345-678">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-form">
+            <div class="card-header-escuro">
+                <h3>⚖️ Dados do Outorgado (Advogado)</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid-2">
+                    <div class="campo">
+                        <label>Nome do Advogado <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorgadoNome" th:value="${procuracao.outorgadoNome}" required placeholder="Ex: Douglas Palatucci Silva">
+                    </div>
+                    <div class="campo">
+                        <label>Nacionalidade</label>
+                        <input type="text" name="outorgadoNacionalidade" th:value="${procuracao.outorgadoNacionalidade}" placeholder="Ex: brasileiro">
+                    </div>
+                    <div class="campo">
+                        <label>OAB/UF <span class="obrigatorio">*</span></label>
+                        <input type="text" name="outorgadoOab" th:value="${procuracao.outorgadoOab}" required placeholder="Ex: DF 86.224">
+                    </div>
+                    <div class="campo">
+                        <label>E-mail</label>
+                        <input type="email" name="outorgadoEmail" th:value="${procuracao.outorgadoEmail}" placeholder="Ex: palatucci@advdf.com.br">
+                    </div>
+                    <div class="campo">
+                        <label>Telefone/WhatsApp</label>
+                        <input type="text" name="outorgadoTelefone" th:value="${procuracao.outorgadoTelefone}" placeholder="Ex: (61) 99914-4509">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-form">
+            <div class="card-header-escuro">
+                <h3>📜 Poderes e Referências</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid-2">
+                    <div class="campo">
+                        <label>Nº do Termo de Reserva</label>
+                        <input type="text" name="numeroTermoReserva" th:value="${procuracao.numeroTermoReserva}" placeholder="Ex: 12345">
+                    </div>
+                    <div class="campo">
+                        <label>Nº do Contrato de Compra e Venda</label>
+                        <input type="text" name="numeroContrato" th:value="${procuracao.numeroContrato}" placeholder="Ex: 1.2345.6789012-3">
+                    </div>
+                    <div class="campo" style="grid-column: span 2;">
+                        <label>Poderes Concedidos <span class="obrigatorio">*</span></label>
+                        <textarea name="poderes" rows="6" required placeholder="Descreva os poderes gerais e específicos...">[[${procuracao.poderes}]]</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-form">
+            <div class="card-header-escuro">
+                <h3>🗓️ Local e Data</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid-2">
+                    <div class="campo">
+                        <label>Local (Cidade/UF) <span class="obrigatorio">*</span></label>
+                        <input type="text" name="local" th:value="${procuracao.local}" required placeholder="Ex: Brasília/DF">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="botoes-acao">
+            <a th:href="@{/contrato}" class="botao-secundario">← Voltar</a>
+            <button type="submit" class="botao-primario">💾 Salvar e Gerar PDF</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

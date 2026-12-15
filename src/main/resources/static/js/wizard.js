@@ -395,7 +395,7 @@ document.addEventListener("DOMContentLoaded", () =>{
         const nomeLower = nome.toLowerCase();
         if(nomeLower.includes("peti")) return { nome: "Petição", classe: "peticao"};
         if(nomeLower.includes("comprovante")) return {nome: "Comprovante", classe: "comprovante"};
-        if(nomeLower.includes("procura")) return {nome: "Procuração", classe: "procuracao"};
+        if(nomeLower.includes("procura")) return {nome: "Procuração", classe: "procuracao.css"};
         if(nomeLower.includes("contrato")) return {nome: "Contrato", classe: "contrato"};
         if(nomeLower.includes("termo")) return {nome: "Termo", classe: "termo"};
         return {nome: "Outro", classe: "outro"};
