@@ -232,7 +232,7 @@
                 <div class="card-processo">
                     <h3><svg class="icone"><use href="#i-file"/></svg> Documentos Anexados</h3>
                     <ul class="lista-documentos">
-                        <li th:if="${(processo.documentos == null or processo.documentos.isEmpty()) and processo.contrato == null}" class="vazio">
+                        <li th:if="${(processo.documentos == null or processo.documentos.isEmpty()) and processo.contrato == null and processo.procuracao == null}" class="vazio">
                             Nenhum documento anexado.
                         </li>
 
@@ -241,6 +241,13 @@
                             <span th:text="${'Contrato: ' + processo.contrato.nome}">Contrato Vinculado</span>
                             <span class="tamanho-doc">PDF</span>
                             <a th:href="@{/contrato/pdf/{id}(id=${processo.contrato.id})}" target="_blank" style="margin-left: auto; color: #005b63; font-weight: bold;">Baixar</a>
+                        </li>
+
+                        <li th:if="${processo.procuracao != null}">
+                            <img src="/imagens/pdf-icon.png" alt="Procuração">
+                            <span th:text="${'Procuração: ' + processo.procuracao.outorganteNome}">Procuração Vinculada</span>
+                            <span class="tamanho-doc">PDF</span>
+                            <a th:href="@{/procuracao/pdf/{id}(id=${processo.procuracao.id})}" target="_blank" style="margin-left: auto; color: #005b63; font-weight: bold;">Baixar</a>
                         </li>
 
                         <th:block th:if="${processo.documentos != null and !processo.documentos.isEmpty()}">

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>LexMeta - Procurações</title>
     <link rel="stylesheet" th:href="@{/css/dashboard.css}">
-    <link rel="stylesheet" th:href="@{/css/lista-procuracoes.css}">
+    <link rel="stylesheet" th:href="@{/css/listar-procuracoes.css}">
 </head>
 <body>
 
@@ -55,6 +55,10 @@
 
 <div class="conteudo">
     <div class="barra-topo">
+        <div class="titulo-lista">
+            <h2>Lista de Procurações</h2>
+            <p>Visualize, edite ou exclua as procurações cadastradas.</p>
+        </div>
         <a th:href="@{/procuracao/nova}" class="botao-novo">+ Nova Procuração</a>
     </div>
 
@@ -78,12 +82,26 @@
                 <td th:text="${p.outorgadoOab}">-</td>
                 <td th:text="${p.dataProcuracao != null ? #temporals.format(p.dataProcuracao, 'dd/MM/yyyy') : '-'}">-</td>
                 <td>
-                    <a th:href="@{/procuracao/pdf/{id}(id=${p.id})}" target="_blank" class="botao-acao">📄 PDF</a>
+                    <div class="menu-acoes">
+                        <span class="mais-opcoes" onclick="toggleMenuAcoes(this)">⋮</span>
+                        <div class="dropdown-acoes">
+                            <a th:href="@{/procuracao/pdf/{id}(id=${p.id})}" target="_blank">
+                                <span>⬇️</span> Baixar PDF
+                            </a>
+                            <a th:href="@{/procuracao/editar/{id}(id=${p.id})}">
+                                <span>✏️</span> Editar Procuração
+                            </a>
+                            <div class="divisoria-acoes"></div>
+                            <a href="#" class="link-excluir" th:attr="data-id=${p.id}" style="color: #d32f2f;">
+                                <span>🗑️</span> Excluir Procuração
+                            </a>
+                        </div>
+                    </div>
                 </td>
             </tr>
             <tr th:if="${procuracoes.isEmpty()}">
                 <td colspan="6" style="text-align: center; padding: 30px; color: #999;">
-                    Nenhuma procuração cadastrada ainda.
+                    Nenhuma procuração cadastrada ainda. Clique em "+ Nova Procuração" para começar.
                 </td>
             </tr>
             </tbody>
@@ -93,5 +111,16 @@
 
 <script th:src="@{/js/processos.js}"></script>
 <script th:src="@{/js/global.js}"></script>
+<script>
+    document.querySelectorAll('.link-excluir').forEach(link => {
+        link.addEventListener('click', function(event) {
+            event.preventDefault();
+            const id = this.getAttribute('data-id');
+            if (confirm('Tem certeza que deseja excluir esta procuração?')) {
+                window.location.href = '/procuracao/excluir/' + id;
+            }
+        });
+    });
+</script>
 </body>
 </html>

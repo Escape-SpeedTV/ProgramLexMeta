@@ -115,9 +115,28 @@
                 <option value="Pendente" th:selected="${statusFiltro == 'Pendente'}">Pendente</option>
                 <option value="Arquivado" th:selected="${statusFiltro == 'Arquivado'}">Arquivado</option>
             </select>
-            <select><option>Todas as áreas</option></select>
-            <select><option>Todos os responsáveis</option></select>
-            <select><option>Data de cadastro</option></select>
+            <select id="filtro-area">
+                <option value="">Todas as áreas</option>
+                <option value="Direito do Consumidor" th:selected="${assuntoFiltro == 'Direito do Consumidor'}">Direito do Consumidor</option>
+                <option value="Direito Imobiliário" th:selected="${assuntoFiltro == 'Direito Imobiliário'}">Direito Imobiliário</option>
+                <option value="Outros" th:selected="${assuntoFiltro == 'Outros'}">Outros</option>
+            </select>
+            <select id="filtro-responsavel">
+                <option value="">Todos os responsáveis</option>
+                <option th:each="u : ${responsaveis}"
+                        th:value="${u.nome}"
+                        th:text="${u.nome}"
+                        th:selected="${responsavelFiltro == u.nome}">
+                </option>
+            </select>
+            <select id="filtro-data">
+                <option value="">Data de cadastro</option>
+                <option value="hoje" th:selected="${dataFiltro == 'hoje'}">Hoje</option>
+                <option value="7dias" th:selected="${dataFiltro == '7dias'}">Últimos 7 dias</option>
+                <option value="30dias" th:selected="${dataFiltro == '30dias'}">Últimos 30 dias</option>
+                <option value="mes" th:selected="${dataFiltro == 'mes'}">Este mês</option>
+                <option value="ano" th:selected="${dataFiltro == 'ano'}">Este ano</option>
+            </select>
             <button class="botao-filtro">Filtros</button>
         </div>
 

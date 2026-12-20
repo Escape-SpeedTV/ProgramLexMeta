@@ -49,7 +49,7 @@ public class  DashboardController {
         Optional<Meta> metaDoMes = metaRepository.findByMesAndAno(mesAtual, anoAtual);
         int quantidadeMetaAtual = metaDoMes.map(Meta::getQuantidade).orElse(0);
 
-        List<Processo> processosConcluidosList = processoRepository.findAllByStatus("Concluído");
+        List<Processo> processosConcluidosList = processoRepository.findAllByStatus("Concluído").stream().filter(p -> "Direito Imobiliario".equals(p.getAssuntoPrincipal())).toList();
         int[] concluidosMensal = new int[12];
         for(Processo p : processosConcluidosList) {
             if (p.getDataDistribuicao() != null) {

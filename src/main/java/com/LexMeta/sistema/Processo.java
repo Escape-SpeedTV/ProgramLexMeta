@@ -17,6 +17,10 @@ public class Processo {
     @JoinColumn(name="contrato_id")
     private Contrato contrato;
 
+    @ManyToOne
+    @JoinColumn(name = "procuracao_id")
+    private Procuracao procuracao;
+
     @Column(nullable = false)
     private String numeroProcesso;
     private String numeroProcessoLivre;
@@ -187,4 +191,7 @@ public class Processo {
 
     public LocalDateTime getDataAtualizacao(){return dataAtualizacao;}
     public void setDataAtualizacao(LocalDateTime dataAtualizacao){this.dataAtualizacao = dataAtualizacao;}
+
+    public Procuracao getProcuracao() { return procuracao; }
+    public void setProcuracao(Procuracao procuracao) { this.procuracao = procuracao; }
 }

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LexMeta - Modelo de Procuração</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/gerar-relatorio.css}">
+</head>
+<body>
+<div class="conteudo-relatorio">
+    <h1>Editar Modelo de Procuração</h1>
+    <p>Altere o texto abaixo. Use as variáveis <code>{{nome}}</code>, <code>{{cpf}}</code>, etc. para os dados do cliente.</p>
+
+    <form th:action="@{/modelo-procuracao/salvar}" method="post">
+        <textarea name="texto" rows="30" style="width:100%; font-family: monospace; font-size: 13px;" th:text="${modelo.texto}"></textarea>
+        <br>
+        <button type="submit" class="botao-primario" style="margin-top:10px;">💾 Salvar Modelo</button>
+    </form>
+</div>
+</body>
+</html>

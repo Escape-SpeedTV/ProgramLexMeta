@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.RequestParam;
 import java.io.File;
+import java.time.LocalDate;
+import java.util.List;
+
 import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
@@ -18,6 +21,9 @@ public class ProcessoController {
 
     @Autowired
     private ProcessoRepository processoRepository;
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
     @Autowired
     private DocumentoRepository documentoRepository;
@@ -28,10 +34,14 @@ public class ProcessoController {
     @Autowired
     private ContratoRepository contratoRepository;
 
+    @Autowired
+    private ProcuracaoRepository procuracaoRepository;
+
     @GetMapping("/novo-processo")
     public String mostrarFormulario(Model model) {
         model.addAttribute("processo", new Processo());
         model.addAttribute("contratos", contratoRepository.findContratosDisponiveis());
+        model.addAttribute("procuracoes", procuracaoRepository.findProcuracoesDisponiveis());
         return "novo-processo";
     }
 
@@ -41,17 +51,6 @@ public class ProcessoController {
             processo.setDataDistribuicao(java.time.LocalDate.now());
             processo.setDataCadastro(java.time.LocalDate.now());
             processo.setDataAtualizacao(java.time.LocalDateTime.now());
-
-            System.out.println("========== NOVO PROCESSO ==========");
-            System.out.println("Número: " + processo.getNumeroProcesso());
-            System.out.println("Cliente: " + processo.getCliente());
-            System.out.println("CPF: " + processo.getCpf());
-            System.out.println("Advogado: " + processo.getAdvogado());
-            System.out.println("OAB: " + processo.getOab());
-            System.out.println("Assunto: " + processo.getAssuntoPrincipal());
-            System.out.println("Status: " + processo.getStatus());
-            System.out.println("Responsável: " + processo.getResponsavel());
-            System.out.println("===================================");
 
             Processo processoSalvo = processoRepository.save(processo);
 
@@ -103,14 +102,38 @@ public class ProcessoController {
     }
 
     @GetMapping("/processos")
-    public String listarProcessos
-            (@RequestParam(value = "pagina", defaultValue = "1") int pagina,
-             @RequestParam(value = "itensPorPagina", defaultValue = "7") int itensPorPagina,
-             @RequestParam(value = "status", required = false) String status,
-             @RequestParam(value = "responsavel", required = false) String responsavel,
-             @RequestParam(value = "busca", required = false) String busca, Model model){
+    public String listarProcessos(@RequestParam(value = "pagina", defaultValue = "1") int pagina, @RequestParam(value = "itensPorPagina", defaultValue = "7") int itensPorPagina, @RequestParam(value = "status", required = false) String status, @RequestParam(value = "responsavel", required = false) String responsavel, @RequestParam(value = "busca", required = false) String busca, @RequestParam(value = "assunto", required = false) String assunto, @RequestParam(value = "data", required = false) String dataFiltro, Model model){
         Page<Processo> paginaProcessos;
         PageRequest pageRequest = PageRequest.of(pagina - 1, itensPorPagina, Sort.by("dataAudiencia").descending());
+
+        LocalDate dataInicio = null;
+        LocalDate dataFim = null;
+
+        if (dataFiltro != null && !dataFiltro.isEmpty()) {
+            LocalDate hoje = LocalDate.now();
+            switch (dataFiltro) {
+                case "hoje":
+                    dataInicio = hoje;
+                    dataFim = hoje;
+                    break;
+                case "7dias":
+                    dataInicio = hoje.minusDays(7);
+                    dataFim = hoje;
+                    break;
+                case "30dias":
+                    dataInicio = hoje.minusDays(30);
+                    dataFim = hoje;
+                    break;
+                case "mes":
+                    dataInicio = hoje.withDayOfMonth(1);
+                    dataFim = hoje;
+                    break;
+                case "ano":
+                    dataInicio = hoje.withDayOfYear(1);
+                    dataFim = hoje;
+                    break;
+            }
+        }
 
         if (busca != null && !busca.isEmpty()) {
             paginaProcessos = processoRepository.findByNumeroProcessoContainingIgnoreCaseOrClienteContainingIgnoreCase(
@@ -118,18 +141,30 @@ public class ProcessoController {
             );
         }
 
+        else if (assunto != null && !assunto.isEmpty() && status != null && !status.isEmpty() && responsavel != null && !responsavel.isEmpty()) {
+            paginaProcessos = processoRepository.findByAssuntoPrincipalAndStatusAndResponsavel(assunto, status, responsavel, pageRequest);
+        }
+        else if (assunto != null && !assunto.isEmpty() && status != null && !status.isEmpty()) {
+            paginaProcessos = processoRepository.findByAssuntoPrincipalAndStatus(assunto, status, pageRequest);
+        }
+        else if (assunto != null && !assunto.isEmpty() && responsavel != null && !responsavel.isEmpty()) {
+            paginaProcessos = processoRepository.findByAssuntoPrincipalAndResponsavel(assunto, responsavel, pageRequest);
+        }
+        else if (assunto != null && !assunto.isEmpty()) {
+            paginaProcessos = processoRepository.findByAssuntoPrincipal(assunto, pageRequest);
+        }
         else if (status != null && !status.isEmpty() && responsavel != null && !responsavel.isEmpty()) {
             paginaProcessos = processoRepository.findByStatusAndResponsavel(status, responsavel, pageRequest);
         }
-
         else if (status != null && !status.isEmpty()) {
             paginaProcessos = processoRepository.findByStatus(status, pageRequest);
         }
-
         else if (responsavel != null && !responsavel.isEmpty()) {
             paginaProcessos = processoRepository.findByResponsavel(responsavel, pageRequest);
         }
-
+        else if (dataInicio != null && dataFim != null) {
+            paginaProcessos = processoRepository.findByDataCadastroBetween(dataInicio, dataFim, pageRequest);
+        }
         else {
             paginaProcessos = processoRepository.findAll(pageRequest);
         }
@@ -138,6 +173,8 @@ public class ProcessoController {
         long emAndamento = processoRepository.countByStatus("Em Andamento");
         long pendentes = processoRepository.countByStatus("Pendente");
         long concluidos = processoRepository.countByStatus("Concluído");
+
+        List<Usuario> responsaveis = usuarioRepository.findAll();
 
         model.addAttribute("processos", paginaProcessos.getContent());
         model.addAttribute("paginaAtual", pagina);
@@ -150,6 +187,8 @@ public class ProcessoController {
         model.addAttribute("statusFiltro", status);
         model.addAttribute("responsavelFiltro", responsavel);
         model.addAttribute("buscaFiltro", busca);
+        model.addAttribute("assuntoFiltro", assunto);
+        model.addAttribute("responsaveis", responsaveis);
 
         return "processos";
     }

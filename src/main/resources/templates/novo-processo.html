@@ -46,17 +46,16 @@
         <div class="usuario-icone">
             <img th:src="${session.usuarioLogado != null and session.usuarioLogado.caminhoFoto != null ? '/' + session.usuarioLogado.caminhoFoto : '/imagens/usuarioL.webp'}" alt="Foto do usuário" style="width: 100%; height: 100%; border-radius: 50%;">
         </div>
-
         <div class="usuario-info">
             <span class="usuario-nome" th:text="${session.usuarioLogado != null ? session.usuarioLogado.nome : 'Visitante'}">Visitante</span>
             <span class="usuario-cargo" th:text="${session.usuarioLogado != null ? session.usuarioLogado.cargo : '-'}">-</span>
         </div>
-        <span class="seta" id="seta-dropdown">▼</span> <!--Adicionar depois, uma imagem nesse trecho -->
+        <span class="seta" id="seta-dropdown">▼</span>
         <div class="dropdown-menu" id="dropdown-menu">
             <a th:href="@{/perfil}"><img src="/imagens/usuarioL.webp" alt="Perfil" class="icone-dropdown-img">Meu Perfil</a>
             <a th:href="@{/configuracoes}"><img src="/imagens/configuracoes.png" alt="Configurações" class="icone-dropdown-img">Configurações</a>
             <div class="divisoria-dropdown"></div>
-            <a href="/logout" style="color: #d32f2f"> <img src="/imagens/Sair.png" alt="Sair" class="icone-dropdown-img">Sair</a>
+            <a href="/logout" style="color: #d32f2f"><img src="/imagens/Sair.png" alt="Sair" class="icone-dropdown-img">Sair</a>
         </div>
     </div>
 </div>
@@ -254,6 +253,21 @@
                                     <p style="font-size: 11px; color: #999; margin-top: 5px;">
                                         O contrato precisa ser criado antes do processo.
                                         <a th:href="@{/contrato}" target="_blank">Criar novo contrato</a>
+                                    </p>
+                                </div>
+
+                                <div class="campo">
+                                    <label>Procuração Vinculada <span style="color: red;">*</span></label>
+                                    <select th:field="*{procuracao}" required>
+                                        <option value="">Selecione uma procuração...</option>
+                                        <option th:each="p : ${procuracoes}"
+                                                th:value="${p.id}"
+                                                th:text="${p.outorganteNome} + ' - ' + ${p.outorgadoOab}">
+                                        </option>
+                                    </select>
+                                    <p style="font-size: 11px; color: #999; margin-top: 5px;">
+                                        A procuração precisa ser criada antes do processo.
+                                        <a th:href="@{/procuracao/nova}" target="_blank">Criar nova procuração</a>
                                     </p>
                                 </div>
                             </div>
@@ -619,9 +633,10 @@
     </form>
 
 </div>
+<script th:src="@{/js/global.js}"></script>
 <script th:src="@{/js/wizard.js}"></script>
 <script th:src="@{/js/novo-processo.js}"></script>
-<script th:src="@{/js/global.js}"></script>
+
 <script>
     document.getElementById('input-pdf-import').addEventListener('change', async function(e) {
         const arquivo = e.target.files[0];

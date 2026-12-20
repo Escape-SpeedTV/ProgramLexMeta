@@ -1,5 +1,6 @@
 package com.LexMeta.sistema;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
@@ -12,18 +13,28 @@ import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
 import java.util.Base64;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Service
 public class PdfContratoService {
 
+    @Autowired
+    private ModeloContratoRepository modeloContratoRepository;
+
     private static final Pattern IMG_SRC = Pattern.compile("src=\"(/imagens/[^\"]+)\"");
     private static final Pattern LINK_CSS = Pattern.compile("<link[^>]*contratoPdf\\.css[^>]*>");
 
     public byte[] gerarPdf(Contrato contrato) {
         try {
-            String html = lerTexto("templates/contrato-template.html");
+            String html;
+            Optional<ModeloContrato> modeloOpt = modeloContratoRepository.findAll().stream().findFirst();
+            if (modeloOpt.isPresent() && modeloOpt.get().getTexto() != null && !modeloOpt.get().getTexto().isEmpty()) {
+                html = modeloOpt.get().getTexto();
+            } else {
+                html = lerTexto("templates/contrato-template.html");
+            }
 
             String css = lerTexto("static/css/contratoPdf.css");
             html = LINK_CSS.matcher(html).replaceAll(

@@ -92,7 +92,7 @@
             <tr th:each="colab : ${colaboradores}" th:attr="data-nome=${colab.nome}, data-cargo=${colab.cargo}">
                 <td>
                     <div class="celula-nome">
-                        <img th:src="${colab.caminhoFoto != null ? '/' + colab.caminhoFoto : '/imagens/takumi-fujiwara.png'}" class="foto-colab">
+                        <img th:src="${colab.caminhoFoto != null ? '/' + colab.caminhoFoto : '/imagens/usuarioL.webp'}" class="foto-colab">
                         <div>
                             <span class="nome-colab" th:text="${colab.nome}">-</span>
                             <span class="cargo-colab" th:text="${colab.cargo}">-</span>

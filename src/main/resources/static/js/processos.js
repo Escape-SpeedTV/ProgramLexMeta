@@ -1,18 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() { //Esse trecho, eu estou garantindo que os elementos existam antes de manipulá-los com o java script! E um adendo, quando adicionamos um evento de lista, sempre vamos precisar uma function, como segundo parametro.
     console.log('processos.js carregado!'); // Para debug
 
-    const setaDropdown = document.getElementById("seta-dropdown"); //Nesse trecho, estamos pegando um elemento pelo o ID.
-    const dropdownMenu = document.getElementById("dropdown-menu");
-    if (setaDropdown && dropdownMenu) { //Aqui, é uma validação, como estou usando um E comercial, todas as alternativas precisam ser verdadeiras, se apenas uma for verdadeira, logo, essa validação toda, ela é falsa.
-        setaDropdown.addEventListener("click", function (event) { //Esse event, é so o nome de uma variável, posso chamar ela de qualquer coisa.
-            event.stopPropagation(); //Nesse trecho, eu estou garantindo que a pagina inteira seja aberta, quando o usuário clicar em algo. Nesse caso, nos temos uma seta, se eu apertar nessa seta, sem esse comando, ela nem chega abrir, pois a pagina inteira é recarregada.
-            dropdownMenu.classList.toggle("aberto"); //Aqui, o toggle, ele está trabalhando como se fosse um interruptor, se uma classe não existe, ele adiciona, se ela existe, ele tira. É como se fosse um liga e desliga. Nesse caso, eu estou abrindo uma seta.
-        });
-        document.addEventListener("click", function () {
-            dropdownMenu.classList.remove("aberto"); //Nesse trecho, em vez de abrir a seta, eu estou fechando ela.
-        });
-    }
-
 
     //Esse trecho do código, eu estou simplesmente definindo a quantidade  itens por pagina.
     const selectItens = document.getElementById("select-itens-por-pagina");
@@ -98,6 +86,57 @@ document.addEventListener('DOMContentLoaded', function() { //Esse trecho, eu est
 
             window.location.href = url.toString();
         })
+    }
+
+    const filtroArea = document.getElementById("filtro-area");
+    if (filtroArea) {
+        filtroArea.addEventListener("change", function () {
+            const assunto = this.value;
+            const url = new URL(window.location.href);
+
+            if (assunto) {
+                url.searchParams.set("assunto", assunto);
+            } else {
+                url.searchParams.delete("assunto");
+            }
+
+            url.searchParams.set("pagina", "1");
+            window.location.href = url.toString();
+        });
+    }
+
+    const filtroResponsavel = document.getElementById("filtro-responsavel");
+    if (filtroResponsavel) {
+        filtroResponsavel.addEventListener("change", function () {
+            const responsavel = this.value;
+            const url = new URL(window.location.href);
+
+            if (responsavel) {
+                url.searchParams.set("responsavel", responsavel);
+            } else {
+                url.searchParams.delete("responsavel");
+            }
+
+            url.searchParams.set("pagina", "1");
+            window.location.href = url.toString();
+        });
+    }
+
+    const filtroData = document.getElementById("filtro-data");
+    if (filtroData) {
+        filtroData.addEventListener("change", function () {
+            const data = this.value;
+            const url = new URL(window.location.href);
+
+            if (data) {
+                url.searchParams.set("data", data);
+            } else {
+                url.searchParams.delete("data");
+            }
+
+            url.searchParams.set("pagina", "1");
+            window.location.href = url.toString();
+        });
     }
 });
 

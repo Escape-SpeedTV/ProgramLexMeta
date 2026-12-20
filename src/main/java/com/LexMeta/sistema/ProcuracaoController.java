@@ -48,13 +48,12 @@ public class ProcuracaoController {
     }
 
     @PostMapping("/procuracao/salvar")
-    public String salvarProcuracao(Procuracao procuracao,
-                                   @RequestParam(value = "contratoId", required = false) Long contratoId) {
+    public String salvarProcuracao(Procuracao procuracao, @RequestParam(value = "contratoId", required = false) Long contratoId) {
         procuracao.setDataProcuracao(LocalDate.now());
         procuracao.setDataHoraGeracao(LocalDateTime.now());
 
         Procuracao salva = procuracaoRepository.save(procuracao);
-        return "redirect:/procuracao.css/pdf/" + salva.getId();
+        return "redirect:/procuracao/pdf/" + salva.getId();
     }
 
     @GetMapping("/procuracao/pdf/{id}")
@@ -80,6 +79,23 @@ public class ProcuracaoController {
     public String listarProcuracoes(Model model) {
         model.addAttribute("procuracoes", procuracaoRepository.findAll());
         return "lista-procuracoes";
+    }
+
+    @GetMapping("/procuracao/editar/{id}")
+    public String editarProcuracao(@PathVariable Long id, Model model) {
+        Optional<Procuracao> opt = procuracaoRepository.findById(id);
+        if (opt.isEmpty()) {
+            return "redirect:/procuracoes";
+        }
+        model.addAttribute("procuracao", opt.get());
+        model.addAttribute("contratoId", null);
+        return "procuracao";
+    }
+
+    @GetMapping("/procuracao/excluir/{id}")
+    public String excluirProcuracao(@PathVariable Long id) {
+        procuracaoRepository.deleteById(id);
+        return "redirect:/procuracoes?sucesso=true";
     }
 
 }

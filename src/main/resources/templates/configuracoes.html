@@ -107,6 +107,24 @@
                         </div>
                         <span class="seta">›</span>
                     </a>
+
+                    <a href="/modelo-contrato" class="acao-rapida" th:if="${podeEditar}">
+                        <span>📝</span>
+                        <div>
+                            <span class="titulo-acao">Modelo do Contrato</span>
+                            <span class="descricao-acao">Edite o modelo do seu Contrato</span>
+                        </div>
+                        <span class="seta">›</span>
+                    </a>
+
+                    <a href="/modelo-procuracao" class="acao-rapida" th:if="${podeEditar}">
+                        <span>📜</span>
+                        <div>
+                            <span class="titulo-acao">Modelo da Procuração</span>
+                            <span class="descricao-acao">Edite o modelo da sua procuração</span>
+                        </div>
+                        <span class="seta">›</span>
+                    </a>
                 </div>
             </div>
 
@@ -212,12 +230,13 @@
     </form>
 </div>
 
-<script th:src="@{/js/global.js}"></script>
 <script>
     function abrirModalMeta() {
         alert('Modal de meta - em breve!');
     }
 </script>
+
+<script th:src="@{/js/global.js}"></script>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
