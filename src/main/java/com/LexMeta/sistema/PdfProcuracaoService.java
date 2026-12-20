@@ -1,5 +1,6 @@
 package com.LexMeta.sistema;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
@@ -11,13 +12,23 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Optional;
 
 @Service
 public class PdfProcuracaoService {
 
+    @Autowired
+    private ModeloProcuracaoRepository modeloProcuracaoRepository;
+
     public byte[] gerarPdf(Procuracao p) {
         try {
-            String html = lerTexto("templates/procuracao-template.html");
+            String html;
+            Optional<ModeloProcuracao> modeloOpt = modeloProcuracaoRepository.findAll().stream().findFirst();
+            if (modeloOpt.isPresent() && modeloOpt.get().getTexto() != null && !modeloOpt.get().getTexto().isEmpty()) {
+                html = modeloOpt.get().getTexto();
+            } else {
+                html = lerTexto("templates/procuracao-template.html");
+            }
 
             String dataExtenso = p.getDataProcuracao() != null
                     ? p.getDataProcuracao().format(DateTimeFormatter.ofPattern(
@@ -39,6 +50,10 @@ public class PdfProcuracaoService {
             html = sub(html, "outorgadoEmail", p.getOutorgadoEmail());
             html = sub(html, "outorgadoTelefone", p.getOutorgadoTelefone());
             html = sub(html, "poderes", p.getPoderes());
+
+            html = sub(html, "numeroTermoReserva", p.getNumeroTermoReserva());
+            html = sub(html, "numeroContrato", p.getNumeroContrato());
+
             html = sub(html, "local", p.getLocal());
             html = sub(html, "dataHora", dataExtenso);
 

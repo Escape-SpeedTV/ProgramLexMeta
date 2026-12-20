@@ -18,3 +18,24 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("GLOBAL.JS CARREGADO - Iniciando dropdown");
+    const setaDropdown = document.getElementById("seta-dropdown");
+    const dropdownMenu = document.getElementById("dropdown-menu");
+
+    console.log("Seta encontrada:", setaDropdown);
+    console.log("Menu encontrado:", dropdownMenu);
+
+    if (setaDropdown && dropdownMenu) {
+        setaDropdown.addEventListener("click", function(event) {
+            console.log("Clique na seta detectado!");
+            event.stopPropagation();
+            dropdownMenu.classList.toggle("aberto");
+        });
+
+        document.addEventListener("click", function() {
+            dropdownMenu.classList.remove("aberto");
+        });
+    }
+});

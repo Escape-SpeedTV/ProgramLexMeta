@@ -138,6 +138,7 @@ body{
     right: 0;
     z-index: 1000;
     height: 70px;
+    overflow: visible !important;
 }
 
 .cabecalho-conteudo .menu-hamburguer {

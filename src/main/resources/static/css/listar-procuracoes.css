@@ -2,23 +2,38 @@
     padding: 30px;
     background-color: #f4f7f9;
     min-height: calc(100vh - 80px);
+    margin-left: 260px;
 }
 
 .barra-topo {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 20px;
+}
+
+.titulo-lista h2 {
+    font-size: 22px;
+    color: #0f2c40;
+    margin: 0 0 4px 0;
+}
+
+.titulo-lista p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
 }
 
 .botao-novo {
     background-color: #0f2c40;
     color: #fff;
-    padding: 12px 24px;
+    padding: 10px 20px;
     border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13px;
     transition: 0.2s;
+    white-space: nowrap;
 }
 
 .botao-novo:hover {
@@ -29,7 +44,7 @@
     background-color: #fff;
     border-radius: 12px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    overflow: hidden;
+    /*overflow: hidden;*/
 }
 
 table {
@@ -55,25 +70,67 @@ td {
     padding: 15px;
     color: #1a1a1a;
     border-bottom: 1px solid #f0f0f0;
+    position: relative;
 }
 
 tr:hover {
     background-color: #fafbfc;
 }
 
-.botao-acao {
+.menu-acoes {
+    position: relative;
     display: inline-block;
-    padding: 6px 12px;
-    background-color: #f0f7fa;
-    color: #005b63;
-    border: 1px solid #005b63;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 600;
 }
 
-.botao-acao:hover {
-    background-color: #005b63;
-    color: #fff;
+.mais-opcoes {
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 6px;
+    user-select: none;
+}
+
+.mais-opcoes:hover {
+    background-color: #f0f0f0;
+    color: #1a1a1a;
+}
+
+.dropdown-acoes {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    padding: 8px;
+    min-width: 200px;
+    z-index: 9999;
+    text-align: left;
+}
+
+.dropdown-acoes.aberto {
+    display: block;
+}
+
+.dropdown-acoes a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.dropdown-acoes a:hover {
+    background-color: #f0f0f0;
+}
+
+.divisoria-acoes {
+    border-top: 1px solid #e5e7eb;
+    margin: 5px 0;
 }
